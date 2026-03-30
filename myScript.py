@@ -5,9 +5,17 @@ import csv
 import re
 
 # Load names from JSON
-with open("names.json", "r") as f:
-    names = json.load(f)
+#with open("names.json", "r") as f:
+#    names = json.load(f)
 
+# Load people from CSV
+names = []
+with open('names.csv', newline='') as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        names.append(row)
+
+# extract results from page
 def extract_offenders(page):
     items = page.query_selector_all("ul.list-group li.list-group-item")
     
@@ -36,6 +44,7 @@ def extract_offenders(page):
     
     return offenders
 
+# Main function to run the script
 def run():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=False)
@@ -57,6 +66,7 @@ def run():
 
             # Click the Name Search tab
             page.click('a[data-bs-toggle="tab"][href="#tabs-1-2"]')
+            time.sleep(1)
 
             page.fill('#feedback-3-first-name', first)
             page.fill('#feedback-3-last-name', last)
