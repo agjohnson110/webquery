@@ -57,6 +57,7 @@ def run():
 
             print(f"Searching: {first} {last}")
 
+            time.sleep(3)
             # Go to the site
             page.goto("https://www.familywatchdog.us")
             time.sleep(10)  # wait for page to load
@@ -67,6 +68,10 @@ def run():
             # Click the Name Search tab
             page.click('a[data-bs-toggle="tab"][href="#tabs-1-2"]')
             time.sleep(1)
+
+            #input("Press Enter to continue...")
+            #print("Continuing execution...")
+
 
             page.fill('#feedback-3-first-name', first)
             page.fill('#feedback-3-last-name', last)
@@ -93,6 +98,8 @@ def run():
 
             # Pause until user presses Enter
             time.sleep(1)
+
+            page.close()
             #input("Press Enter to continue...")
             #print("Continuing execution...")
 
